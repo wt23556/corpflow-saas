@@ -1,7 +1,0 @@
-# Python 依赖列表 - 用于辅助工具脚本
-requests==2.31.0
-pandas==2.1.4
-numpy==1.26.3
-PyYAML==6.0.1
-click==8.1.7
-rich==13.7.0
