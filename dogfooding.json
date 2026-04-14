@@ -1,0 +1,61 @@
+{
+  "task_id": "CORPFLOW-20240414",
+  "task_name": "CorpFlow SaaS 企业级办公系统 macOS Docker 环境 Bug 修复",
+  "task_type": "BUG修复",
+  "task_level": "中级",
+  "technology_stack": {
+    "backend": ["Java 17", "Spring Boot 2.7.x", "Spring Security", "JWT", "MyBatis-Plus", "Redis 6.x", "MySQL 8.0"],
+    "frontend": ["Vue 3", "Element Plus", "Axios", "Vite", "Pinia"],
+    "deployment": ["Docker", "Docker Compose", "Nginx"]
+  },
+  "project_info": {
+    "name": "CorpFlow SaaS",
+    "description": "企业级办公SaaS系统，支持多租户隔离、员工管理、考勤统计、审批流程、数据报表导出",
+    "version": "1.0.0"
+  },
+  "environment": {
+    "os": ["macOS", "Linux"],
+    "docker_required": true,
+    "min_memory_gb": 4,
+    "min_disk_gb": 10
+  },
+  "modules": [
+    {
+      "name": "多租户管理",
+      "description": "租户数据隔离、租户生命周期管理"
+    },
+    {
+      "name": "用户认证",
+      "description": "JWT登录认证、权限控制、Spring Security集成"
+    },
+    {
+      "name": "员工管理",
+      "description": "员工CRUD、部门管理、员工信息维护"
+    },
+    {
+      "name": "考勤统计",
+      "description": "打卡记录、统计报表、Excel导出"
+    },
+    {
+      "name": "审批流程",
+      "description": "休假、采购、费用报销等审批流程"
+    },
+    {
+      "name": "数据仪表盘",
+      "description": "核心业务指标可视化展示"
+    }
+  ],
+  "check_points": [
+    "Docker 镜像构建成功",
+    "Docker Compose 服务启动正常",
+    "MySQL 数据库连接正常",
+    "Redis 缓存连接正常",
+    "后端 API 接口正常响应",
+    "前端页面正常加载",
+    "用户登录认证功能正常",
+    "各业务模块页面访问正常"
+  ],
+  "estimated_time_hours": 4,
+  "created_at": "2024-04-14",
+  "author": "CorpFlow Team"
+}
