@@ -95,7 +95,7 @@ INSERT INTO sys_tenant (name, code, contact_name, contact_phone, status) VALUES
 
 -- 插入默认管理员用户 (密码: 123456 BCrypt加密)
 INSERT INTO sys_user (tenant_id, username, password, real_name, email, status, role) VALUES 
-(1, 'admin', '$2a$10$N.zmdr9k7uOCQb376NoUnuTJ8iAt6Z5EHsM8lE9lBOsl7iKTVKIu2', '系统管理员', 'admin@corpflow.com', 1, 'ROLE_ADMIN');
+(1, 'admin', '$2a$10$5GbaTCUjzG4vzUmf5eiVfuhDQ3JftSWwHbxJzTiWK.IKhpDXQoPKa', '系统管理员', 'admin@corpflow.com', 1, 'ROLE_ADMIN');
 
 -- 插入测试员工数据
 INSERT INTO emp_employee (tenant_id, employee_no, name, gender, phone, email, department_id, entry_date, status) VALUES 
