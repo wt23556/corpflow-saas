@@ -10,7 +10,7 @@ volumes:
 
 services:
   mysql:
-    image: mysql:8.0
+    image: public.ecr.aws/docker/library/mysql:8.0
     container_name: corpflow-mysql
     restart: unless-stopped
     environment:
@@ -35,7 +35,7 @@ services:
       retries: 5
 
   redis:
-    image: redis:6-alpine
+    image: public.ecr.aws/docker/library/redis:6-alpine
     container_name: corpflow-redis
     restart: unless-stopped
     command: redis-server --requirepass CorpFlow@2024
