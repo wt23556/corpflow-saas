@@ -45,7 +45,8 @@ public class User implements UserDetails {
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return Collections.singletonList(new SimpleGrantedAuthority(role));
+        String userRole = role != null ? role : "ROLE_USER";
+        return Collections.singletonList(new SimpleGrantedAuthority(userRole));
     }
 
     @Override
