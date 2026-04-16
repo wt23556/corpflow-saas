@@ -1,0 +1,57 @@
+-- 创建表结构
+
+CREATE TABLE IF NOT EXISTS sys_tenant (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    code VARCHAR(50) NOT NULL UNIQUE,
+    status INT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS sys_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    tenant_id BIGINT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    email VARCHAR(100),
+    phone VARCHAR(20),
+    real_name VARCHAR(50),
+    avatar VARCHAR(255),
+    status INT DEFAULT 1,
+    role VARCHAR(20) DEFAULT 'USER',
+    department_id BIGINT,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS sys_employee (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    tenant_id BIGINT,
+    user_id BIGINT,
+    employee_no VARCHAR(50),
+    department_id BIGINT,
+    position VARCHAR(50),
+    entry_date DATE,
+    status INT DEFAULT 1,
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS sys_attendance (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    tenant_id BIGINT,
+    user_id BIGINT,
+    attendance_date DATE NOT NULL,
+    check_in_time TIMESTAMP,
+    check_out_time TIMESTAMP,
+    status VARCHAR(20),
+    work_hours DECIMAL(4,2),
+    remark VARCHAR(255),
+    create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted INT DEFAULT 0
+);
