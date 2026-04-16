@@ -13,7 +13,7 @@ export default defineConfig({
     port: 8080,
     proxy: {
       '/api': {
-        target: 'http://backend:9000',
+        target: 'http://localhost:9000',
         changeOrigin: true
       }
     }
